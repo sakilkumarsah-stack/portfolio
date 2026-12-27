@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Saha Sachin Kumar (サハ サチン クマール) - IT Management Graduate & Multilingual IT Professional Portfolio" />
+  <title>サハ サチン クマール | ITポートフォリオ</title>
+
+  <style>
+    /* =====================================================================
+       1. CSS Variables & Design Tokens
+       Professional Navy / Slate / White theme suited for Japanese IT firms
+       ===================================================================== */
+    :root {
+      --color-navy: #0f172a;        /* Deep navy for headings & footer */
+      --color-navy-light: #1e293b;  /* Secondary dark slate */
+      --color-accent: #2563eb;      /* Trustworthy blue accent */
+      --color-accent-hover: #1d4ed8;
+      --color-accent-soft: #eff6ff; /* Subtle blue tint for badges */
+      --color-bg: #f8fafc;          /* Soft off-white page background */
+      --color-surface: #ffffff;     /* Pure white for cards & navbar */
+      --color-text: #334155;        /* High-legibility body text */
+      --color-text-muted: #64748b;  /* Secondary / caption text */
+      --color-border: #e2e8f0;      /* Clean hairline borders */
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+      --max-width: 1080px;
+      --nav-height: 70px;
+      --transition: 0.25s ease;
+    }
+
+    /* =====================================================================
+       2. Reset & Base Typography
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+                   "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      scroll-margin-top: var(--nav-height);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      line-height: 1.3;
+    }
+
+    /* =====================================================================
+       3. Navigation Bar & Language Switcher
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-logo span {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--color-text);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* JP / EN Toggle Button */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 0.25rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: border-color var(--transition);
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--color-accent);
+    }
+
+    .lang-option {
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      color: var(--color-text-muted);
+      transition: all var(--transition);
+    }
+
+    .lang-option.active {
+      background-color: var(--color-navy);
+      color: #ffffff;
+    }
+
+    /* Mobile Hamburger Button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.65rem;
+      cursor: pointer;
+      color: var(--color-navy);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       4. Hero Section
+       ===================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 6rem 0 5.5rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(37, 99, 235, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .hero-title {
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline {
+      max-width: 680px;
+      margin: 0 auto 2.25rem;
+      font-size: 1rem;
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      color: var(--color-navy);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+    }
+
+    /* =====================================================================
+       5. About Section
+       ===================================================================== */
+    .about-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 1.15rem;
+      font-size: 0.98rem;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       6. Skills Section
+       ===================================================================== */
+    .skills-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .skill-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.15rem;
+      color: var(--color-navy);
+      margin-bottom: 1rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .skill-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.93rem;
+      color: var(--color-text);
+    }
+
+    .skill-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       7. Projects / Sample Work Section
+       ===================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      color: var(--color-navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--color-text);
+      margin-bottom: 1.25rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .project-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap var(--transition);
+    }
+
+    .project-link:hover {
+      gap: 0.6rem;
+    }
+
+    /* =====================================================================
+       8. Education & Experience Timeline
+       ===================================================================== */
+    .timeline-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .timeline {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background-color: var(--color-border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 2px var(--color-accent);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-content {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.08rem;
+      color: var(--color-navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-location {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .timeline-content p {
+      font-size: 0.93rem;
+      color: var(--color-text);
+    }
+
+    /* =====================================================================
+       9. Contact Section & Footer
+       ===================================================================== */
+    .contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card p {
+      font-size: 0.98rem;
+      color: var(--color-text);
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer {
+      background-color: var(--color-navy);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.86rem;
+    }
+
+    /* =====================================================================
+       10. Responsive Design (Tablet & Mobile)
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background-color: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        flex-direction: column;
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 3.75rem 0;
+      }
+
+      .hero {
+        padding: 4.5rem 0 4rem;
+      }
+
+      .about-card {
+        padding: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       Navigation Bar
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#top" class="nav-logo">Saha<span>.</span>IT</a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" data-i18n="navAbout">自己紹介</a></li>
+          <li><a href="#skills" data-i18n="navSkills">スキル</a></li>
+          <li><a href="#projects" data-i18n="navProjects">制作物</a></li>
+          <li><a href="#experience" data-i18n="navExperience">学歴・経歴</a></li>
+          <li><a href="#contact" data-i18n="navContact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- JP / EN Language Switcher Button -->
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language between Japanese and English">
+          <span class="lang-option active" id="langJP">JP</span>
+          <span class="lang-option" id="langEN">EN</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       Hero Section
+       ===================================================================== -->
+  <section class="hero" id="top">
+    <div class="container">
+      <span class="hero-badge" data-i18n="heroBadge">オープンポジション・IT職 応募用ポートフォリオ</span>
+      <h1 class="hero-name" data-i18n="heroName">サハ サチン クマール</h1>
+      <p class="hero-title" data-i18n="heroTitle">ITマネジメント専攻・多言語対応IT人材</p>
+      <p class="hero-tagline" data-i18n="heroTagline">
+        日本国際工科専門学校でITマネジメントを学び、日本語（JLPT N2）・英語・ネパール語・ヒンディー語の4ヶ国語を活かして、ITサポート・ブリッジSE・QAテスト・DX推進の分野で貢献したいと考えています。
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary" data-i18n="heroBtnProjects">制作物を見る</a>
+        <a href="#contact" class="btn btn-outline-light" data-i18n="heroBtnContact">お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       About Me Section
+       ===================================================================== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title" data-i18n="aboutTitle">自己紹介</h2>
+      </div>
+
+      <div class="about-card">
+        <div class="about-text">
+          <p data-i18n="aboutP1">
+            はじめまして、サハ サチン クマールと申します。千葉県の日本国際工科専門学校（ICTマネジメントコース）を卒業し、ITの基礎知識とマネジメント、Web技術の基本を学びました。
+          </p>
+          <p data-i18n="aboutP2">
+            日本での約4年間の生活の中で、コンビニエンスストアや東松戸駅でのシフト勤務を経験し、さらに2年間の通訳経験を通じて、日本のビジネスマナーや異文化間コミュニケーション力を身につけました。
+          </p>
+          <p data-i18n="aboutP3">
+            現在はネパールのビラトナガルにて日本語講師（JLPT N4）とマーケティングを担当しながら、日本のIT企業で働くことを目標に準備を進めています。ITサポート、ブリッジSE、QA/テスト、DX推進などの分野で、多言語力と柔軟な対応力を発揮したいと考えております。
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="stat-box">
+            <div class="stat-value">4</div>
+            <div class="stat-label" data-i18n="statLangs">対応言語数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">N2</div>
+            <div class="stat-label" data-i18n="statJLPT">日本語能力試験</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" data-i18n="statJapanVal">4年</div>
+            <div class="stat-label" data-i18n="statJapanLabel">日本での滞在・就労経験</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" data-i18n="statInterpVal">2年</div>
+            <div class="stat-label" data-i18n="statInterpLabel">通訳サポート経験</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Skills Section
+       ===================================================================== -->
+  <section class="skills-section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Skills</span>
+        <h2 class="section-title" data-i18n="skillsTitle">スキル・強み</h2>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Card 1: IT & Web -->
+        <div class="skill-card">
+          <div class="skill-card-icon" aria-hidden="true">&#128187;</div>
+          <h3 data-i18n="skillCat1Title">IT・Web技術</h3>
+          <ul class="skill-list">
+            <li data-i18n="skillCat1Item1">HTML5 / CSS3（レスポンシブ設計）</li>
+            <li data-i18n="skillCat1Item2">JavaScript（DOM操作・基本ロジック）</li>
+            <li data-i18n="skillCat1Item3">ITマネジメント・IT基礎知識</li>
+            <li data-i18n="skillCat1Item4">基本的なネットワーク・トラブルシューティング</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Languages -->
+        <div class="skill-card">
+          <div class="skill-card-icon" aria-hidden="true">&#127760;</div>
+          <h3 data-i18n="skillCat2Title">語学スキル</h3>
+          <ul class="skill-list">
+            <li data-i18n="skillCat2Item1">日本語（JLPT N2・ビジネス会話対応）</li>
+            <li data-i18n="skillCat2Item2">英語（ビジネスレベル・TOEIC）</li>
+            <li data-i18n="skillCat2Item3">ネパール語（ネイティブ）</li>
+            <li data-i18n="skillCat2Item4">ヒンディー語（流暢）</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Soft Skills -->
+        <div class="skill-card">
+          <div class="skill-card-icon" aria-hidden="true">&#129309;</div>
+          <h3 data-i18n="skillCat3Title">ヒューマンスキル</h3>
+          <ul class="skill-list">
+            <li data-i18n="skillCat3Item1">異文化間コミュニケーション</li>
+            <li data-i18n="skillCat3Item2">通訳・翻訳サポート（2年経験）</li>
+            <li data-i18n="skillCat3Item3">課題解決力・丁寧なヒアリング</li>
+            <li data-i18n="skillCat3Item4">チームワーク・日本の職場適応力</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Projects / Sample Work Section
+       ===================================================================== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Projects</span>
+        <h2 class="section-title" data-i18n="projectsTitle">制作物・サンプル</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: This Portfolio Site -->
+        <article class="project-card">
+          <div>
+            <span class="project-badge" data-i18n="proj1Badge">公開中（本サイト）</span>
+            <h3 data-i18n="proj1Title">多言語対応ポートフォリオサイト</h3>
+            <p data-i18n="proj1Desc">
+              外部フレームワークを使わず、HTML/CSS/JavaScriptのみで構築した軽量な単一ファイルサイト。辞書オブジェクトを用いた日英（JP/EN）の即時切り替え機能と、モバイル対応のレスポンシブ設計を実装しています。
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS Grid / Flexbox</span>
+              <span class="tech-tag">Vanilla JS</span>
+            </div>
+          </div>
+          <!-- Replace "#" with your GitHub repository URL for this portfolio -->
+          <a href="#top" class="project-link" data-i18n="proj1Link">GitHubでコードを見る &rarr;</a>
+        </article>
+
+        <!-- Project 2: Placeholder Task Manager -->
+        <article class="project-card">
+          <div>
+            <span class="project-badge" data-i18n="proj2Badge">サンプル企画（準備中）</span>
+            <h3 data-i18n="proj2Title">シンプルタスク管理アプリ（To-Do）</h3>
+            <p data-i18n="proj2Desc">
+              タスクの追加・完了チェック・削除・LocalStorageへのデータ保存機能を備えたWebアプリ。日常業務の整理を想定した使いやすいUIを目指しています。
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">LocalStorage</span>
+            </div>
+          </div>
+          <!-- Replace "#" with your GitHub repository URL when ready -->
+          <a href="#contact" class="project-link" data-i18n="proj2Link">近日公開（GitHubリンク追加予定） &rarr;</a>
+        </article>
+
+        <!-- Project 3: Placeholder Multilingual Study Tool -->
+        <article class="project-card">
+          <div>
+            <span class="project-badge" data-i18n="proj3Badge">サンプル企画（準備中）</span>
+            <h3 data-i18n="proj3Title">多言語フレーズ学習ツール</h3>
+            <p data-i18n="proj3Desc">
+              日本語・英語・ネパール語のIT用語や職場フレーズをフラッシュカード形式で確認できる学習ツール。日本語講師としての経験と語学力を活かしたアイデアです。
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">JSON Data</span>
+            </div>
+          </div>
+          <!-- Replace "#" with your GitHub repository URL when ready -->
+          <a href="#contact" class="project-link" data-i18n="proj3Link">近日公開（GitHubリンク追加予定） &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Education & Experience Timeline
+       ===================================================================== -->
+  <section class="timeline-section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Education &amp; Experience</span>
+        <h2 class="section-title" data-i18n="expTitle">学歴・経歴</h2>
+      </div>
+
+      <div class="timeline">
+        <!-- Item 1: Current Role -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-date" data-i18n="exp1Date">2026年 〜 現在</span>
+          <div class="timeline-content">
+            <h3 data-i18n="exp1Title">日本語講師（JLPT N4）・マーケティング</h3>
+            <div class="timeline-location" data-i18n="exp1Loc">ネパール・ビラトナガル</div>
+            <p data-i18n="exp1Desc">
+              日本就労・留学を目指す学生向けにJLPT N4レベルの日本語授業を担当するとともに、集客や広報などのマーケティング業務にも従事しています。
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2: Education in Japan -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-date" data-i18n="exp2Date">2025年 〜 2026年</span>
+          <div class="timeline-content">
+            <h3 data-i18n="exp2Title">日本国際工科専門学校（ICTマネジメントコース）</h3>
+            <div class="timeline-location" data-i18n="exp2Loc">日本・千葉県</div>
+            <p data-i18n="exp2Desc">
+              IT基礎、Web技術、システム・プロジェクト管理の基礎を学び、チームでの課題解決や実践的なITリテラシーを習得しました。
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3: 4 Years Work & Interpretation in Japan -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-date" data-i18n="exp3Date">日本滞在 約4年間</span>
+          <div class="timeline-content">
+            <h3 data-i18n="exp3Title">接客・シフト勤務 および 通訳サポート（2年間）</h3>
+            <div class="timeline-location" data-i18n="exp3Loc">コンビニエンスストア ／ 東松戸駅</div>
+            <p data-i18n="exp3Desc">
+              コンビニエンスストアや東松戸駅でのシフト勤務を通じて、日本の職場でのホスピタリティ、時間管理、チーム連携を経験。さらに2年間の通訳経験を通じて、多国籍スタッフ間の円滑なコミュニケーションを支えました。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Contact Section
+       ===================================================================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title" data-i18n="contactTitle">お問い合わせ</h2>
+      </div>
+
+      <div class="contact-card">
+        <p data-i18n="contactDesc">
+          ITサポート、ブリッジSE、QAテスト、DX推進などのポジションに関心がございます。面接やカジュアル面談のご連絡は、下記よりお気軽にお問い合わせください。
+        </p>
+        <div class="contact-buttons">
+          <!-- Replace with your real email address (e.g., mailto:saha.sachin@example.com) -->
+          <a href="mailto:your.email@example.com" class="btn btn-primary" data-i18n="contactEmailBtn">
+            メールで連絡する
+          </a>
+          <!-- Replace with your real GitHub profile URL (e.g., https://github.com/yourusername) -->
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark" data-i18n="contactGithubBtn">
+            GitHubプロフィール
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer>
+    <div class="container">
+      <p data-i18n="footerText">&copy; 2026 サハ サチン クマール (Saha Sachin Kumar). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JavaScript: JP / EN Language Switcher & Mobile Menu
+       ===================================================================== -->
+  <script>
+    /**
+     * Translation dictionary for Japanese (ja) and English (en).
+     * Every element with a `data-i18n` attribute will be updated automatically.
+     */
+    const translations = {
+      ja: {
+        pageTitle: "サハ サチン クマール | ITポートフォリオ",
+        navAbout: "自己紹介",
+        navSkills: "スキル",
+        navProjects: "制作物",
+        navExperience: "学歴・経歴",
+        navContact: "お問い合わせ",
+
+        heroBadge: "オープンポジション・IT職 応募用ポートフォリオ",
+        heroName: "サハ サチン クマール",
+        heroTitle: "ITマネジメント専攻・多言語対応IT人材",
+        heroTagline:
+          "日本国際工科専門学校でITマネジメントを学び、日本語（JLPT N2）・英語・ネパール語・ヒンディー語の4ヶ国語を活かして、ITサポート・ブリッジSE・QAテスト・DX推進の分野で貢献したいと考えています。",
+        heroBtnProjects: "制作物を見る",
+        heroBtnContact: "お問い合わせ",
+
+        aboutTitle: "自己紹介",
+        aboutP1:
+          "はじめまして、サハ サチン クマールと申します。千葉県の日本国際工科専門学校（ICTマネジメントコース）を卒業し、ITの基礎知識とマネジメント、Web技術の基本を学びました。",
+        aboutP2:
+          "日本での約4年間の生活の中で、コンビニエンスストアや東松戸駅でのシフト勤務を経験し、さらに2年間の通訳経験を通じて、日本のビジネスマナーや異文化間コミュニケーション力を身につけました。",
+        aboutP3:
+          "現在はネパールのビラトナガルにて日本語講師（JLPT N4）とマーケティングを担当しながら、日本のIT企業で働くことを目標に準備を進めています。ITサポート、ブリッジSE、QA/テスト、DX推進などの分野で、多言語力と柔軟な対応力を発揮したいと考えております。",
+        statLangs: "対応言語数",
+        statJLPT: "日本語能力試験",
+        statJapanVal: "4年",
+        statJapanLabel: "日本での滞在・就労経験",
+        statInterpVal: "2年",
+        statInterpLabel: "通訳サポート経験",
+
+        skillsTitle: "スキル・強み",
+        skillCat1Title: "IT・Web技術",
+        skillCat1Item1: "HTML5 / CSS3（レスポンシブ設計）",
+        skillCat1Item2: "JavaScript（DOM操作・基本ロジック）",
+        skillCat1Item3: "ITマネジメント・IT基礎知識",
+        skillCat1Item4: "基本的なネットワーク・トラブルシューティング",
+
+        skillCat2Title: "語学スキル",
+        skillCat2Item1: "日本語（JLPT N2・ビジネス会話対応）",
+        skillCat2Item2: "英語（ビジネスレベル・TOEIC）",
+        skillCat2Item3: "ネパール語（ネイティブ）",
+        skillCat2Item4: "ヒンディー語（流暢）",
+
+        skillCat3Title: "ヒューマンスキル",
+        skillCat3Item1: "異文化間コミュニケーション",
+        skillCat3Item2: "通訳・翻訳サポート（2年経験）",
+        skillCat3Item3: "課題解決力・丁寧なヒアリング",
+        skillCat3Item4: "チームワーク・日本の職場適応力",
+
+        projectsTitle: "制作物・サンプル",
+        proj1Badge: "公開中（本サイト）",
+        proj1Title: "多言語対応ポートフォリオサイト",
+        proj1Desc:
+          "外部フレームワークを使わず、HTML/CSS/JavaScriptのみで構築した軽量な単一ファイルサイト。辞書オブジェクトを用いた日英（JP/EN）の即時切り替え機能と、モバイル対応のレスポンシブ設計を実装しています。",
+        proj1Link: "GitHubでコードを見る →",
+
+        proj2Badge: "サンプル企画（準備中）",
+        proj2Title: "シンプルタスク管理アプリ（To-Do）",
+        proj2Desc:
+          "タスクの追加・完了チェック・削除・LocalStorageへのデータ保存機能を備えたWebアプリ。日常業務の整理を想定した使いやすいUIを目指しています。",
+        proj2Link: "近日公開（GitHubリンク追加予定） →",
+
+        proj3Badge: "サンプル企画（準備中）",
+        proj3Title: "多言語フレーズ学習ツール",
+        proj3Desc:
+          "日本語・英語・ネパール語のIT用語や職場フレーズをフラッシュカード形式で確認できる学習ツール。日本語講師としての経験と語学力を活かしたアイデアです。",
+        proj3Link: "近日公開（GitHubリンク追加予定） →",
+
+        expTitle: "学歴・経歴",
+        exp1Date: "2026年 〜 現在",
+        exp1Title: "日本語講師（JLPT N4）・マーケティング",
+        exp1Loc: "ネパール・ビラトナガル",
+        exp1Desc:
+          "日本就労・留学を目指す学生向けにJLPT N4レベルの日本語授業を担当するとともに、集客や広報などのマーケティング業務にも従事しています。",
+
+        exp2Date: "2025年 〜 2026年",
+        exp2Title: "日本国際工科専門学校（ICTマネジメントコース）",
+        exp2Loc: "日本・千葉県",
+        exp2Desc:
+          "IT基礎、Web技術、システム・プロジェクト管理の基礎を学び、チームでの課題解決や実践的なITリテラシーを習得しました。",
+
+        exp3Date: "日本滞在 約4年間",
+        exp3Title: "接客・シフト勤務 および 通訳サポート（2年間）",
+        exp3Loc: "コンビニエンスストア ／ 東松戸駅",
+        exp3Desc:
+          "コンビニエンスストアや東松戸駅でのシフト勤務を通じて、日本の職場でのホスピタリティ、時間管理、チーム連携を経験。さらに2年間の通訳経験を通じて、多国籍スタッフ間の円滑なコミュニケーションを支えました。",
+
+        contactTitle: "お問い合わせ",
+        contactDesc:
+          "ITサポート、ブリッジSE、QAテスト、DX推進などのポジションに関心がございます。面接やカジュアル面談のご連絡は、下記よりお気軽にお問い合わせください。",
+        contactEmailBtn: "メールで連絡する",
+        contactGithubBtn: "GitHubプロフィール",
+
+        footerText: "© 2026 サハ サチン クマール (Saha Sachin Kumar). All rights reserved."
+      },
+      en: {
+        pageTitle: "Saha Sachin Kumar | IT Portfolio",
+        navAbout: "About",
+        navSkills: "Skills",
+        navProjects: "Projects",
+        navExperience: "Experience",
+        navContact: "Contact",
+
+        heroBadge: "IT Career Portfolio • Open to Opportunities in Japan",
+        heroName: "Saha Sachin Kumar",
+        heroTitle: "IT Management Graduate & Multilingual IT Professional",
+        heroTagline:
+          "Graduate of Nihon Kokusai Kouka Senmon Gakkou (ICT Management). Leveraging quadrilingual skills (Japanese JLPT N2, English, Nepali, Hindi) to contribute in IT Support, Bridge SE, QA/Testing, and DX Promotion.",
+        heroBtnProjects: "View Projects",
+        heroBtnContact: "Contact Me",
+
+        aboutTitle: "About Me",
+        aboutP1:
+          "Hello, I am Saha Sachin Kumar. I graduated from Nihon Kokusai Kouka Senmon Gakkou (Japan International Technical College) in Chiba, Japan, where I studied ICT Management, IT fundamentals, and core web technologies.",
+        aboutP2:
+          "During my 4 years in Japan, I gained hands-on workplace experience through part-time shifts at a convenience store and Higashi-Matsudo Station, along with 2 years of interpretation experience that strengthened my Japanese business etiquette and cross-cultural communication.",
+        aboutP3:
+          "Currently, I work as a Japanese Language Teacher (JLPT N4) and in Marketing in Biratnagar, Nepal, while actively preparing to build my IT career in Japan. I am eager to contribute to IT Support, Bridge SE, QA/Testing, and DX Promotion teams.",
+        statLangs: "Languages Spoken",
+        statJLPT: "Japanese Proficiency",
+        statJapanVal: "4 Yrs",
+        statJapanLabel: "Living & Work in Japan",
+        statInterpVal: "2 Yrs",
+        statInterpLabel: "Interpretation Experience",
+
+        skillsTitle: "Skills & Strengths",
+        skillCat1Title: "IT & Web",
+        skillCat1Item1: "HTML5 & CSS3 (Responsive Design)",
+        skillCat1Item2: "JavaScript (DOM & Core Logic)",
+        skillCat1Item3: "IT Management & Fundamentals",
+        skillCat1Item4: "Basic Networking & Troubleshooting",
+
+        skillCat2Title: "Languages",
+        skillCat2Item1: "Japanese (JLPT N2 / Business)",
+        skillCat2Item2: "English (Business / TOEIC)",
+        skillCat2Item3: "Nepali (Native)",
+        skillCat2Item4: "Hindi (Fluent)",
+
+        skillCat3Title: "Soft Skills",
+        skillCat3Item1: "Cross-cultural Communication",
+        skillCat3Item2: "Interpretation & Translation (2 yrs)",
+        skillCat3Item3: "Problem Solving & Active Listening",
+        skillCat3Item4: "Teamwork & Workplace Adaptability",
+
+        projectsTitle: "Projects & Sample Work",
+        proj1Badge: "Live (This Site)",
+        proj1Title: "Bilingual Portfolio Website",
+        proj1Desc:
+          "A lightweight, single-file portfolio built purely with HTML, CSS, and Vanilla JavaScript (zero external frameworks). Features an instant JP/EN dictionary switcher and a fully responsive layout.",
+        proj1Link: "View Code on GitHub →",
+
+        proj2Badge: "Sample Project (In Progress)",
+        proj2Title: "Simple Task Manager / To-Do App",
+        proj2Desc:
+          "A clean web app supporting adding, completing, deleting tasks, and persisting data with LocalStorage—designed to practice core front-end state management and usability.",
+        proj2Link: "Coming Soon (Add GitHub Link) →",
+
+        proj3Badge: "Sample Project (In Progress)",
+        proj3Title: "Multilingual Phrase & Study Tool",
+        proj3Desc:
+          "A flashcard-style study tool for Japanese, English, and Nepali IT and workplace phrases, inspired by my background as a Japanese language teacher and interpreter.",
+        proj3Link: "Coming Soon (Add GitHub Link) →",
+
+        expTitle: "Education & Experience",
+        exp1Date: "2026 – Present",
+        exp1Title: "Japanese Language Teacher (JLPT N4) & Marketing",
+        exp1Loc: "Biratnagar, Nepal",
+        exp1Desc:
+          "Teaching JLPT N4 Japanese to students preparing for work and study in Japan, while supporting outreach and promotional marketing activities.",
+
+        exp2Date: "2025 – 2026",
+        exp2Title: "Nihon Kokusai Kouka Senmon Gakkou – ICT Management Course",
+        exp2Loc: "Chiba, Japan",
+        exp2Desc:
+          "Studied IT fundamentals, web development basics, and systems/project management, developing practical IT literacy and team problem-solving skills.",
+
+        exp3Date: "4 Years in Japan",
+        exp3Title: "Part-Time Shift Work & Interpretation Support (2 Years)",
+        exp3Loc: "Convenience Store / Higashi-Matsudo Station",
+        exp3Desc:
+          "Developed strong time management, customer service, and teamwork skills through shift work in Japan, alongside 2 years of interpretation supporting multinational staff.",
+
+        contactTitle: "Contact",
+        contactDesc:
+          "I am interested in IT Support, Bridge SE, QA/Testing, and DX Promotion roles in Japan. Please feel free to reach out via email or view my GitHub profile below.",
+        contactEmailBtn: "Send an Email",
+        contactGithubBtn: "GitHub Profile",
+
+        footerText: "© 2026 Saha Sachin Kumar. All rights reserved."
+      }
+    };
+
+    // Track current active language (defaults to Japanese as requested)
+    let currentLang = "ja";
+
+    const langToggleBtn = document.getElementById("langToggle");
+    const langJP = document.getElementById("langJP");
+    const langEN = document.getElementById("langEN");
+    const menuToggleBtn = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    /**
+     * Applies the selected language to all elements with [data-i18n].
+     * @param {"ja"|"en"} lang
+     */
+    function applyLanguage(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update toggle pill highlight
+      if (lang === "ja") {
+        langJP.classList.add("active");
+        langEN.classList.remove("active");
+      } else {
+        langEN.classList.add("active");
+        langJP.classList.remove("active");
+      }
+    }
+
+    // Toggle between Japanese and English on button click
+    langToggleBtn.addEventListener("click", () => {
+      currentLang = currentLang === "ja" ? "en" : "ja";
+      applyLanguage(currentLang);
+    });
+
+    // Mobile hamburger menu toggle
+    menuToggleBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Close mobile menu after clicking a navigation link
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // Initialize default language on page load
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
